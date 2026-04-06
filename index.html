@@ -3,466 +3,566 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hiraya Systems — Empowering Business Through Intelligent Automation</title>
-  <link rel="stylesheet" href="style.css" />
+
+  <!-- ── Primary SEO ── -->
+  <title>Hiraya Systems — AI Automation Agency for Growing Businesses</title>
+  <meta name="description" content="Hiraya Systems builds agentic AI systems — chatbots, workflow automation, CRM, and business dashboards — for growing businesses. Powered by Claude AI. Remote, worldwide." />
+  <meta name="keywords" content="AI automation agency, agentic AI, AI chatbot, workflow automation, CRM setup, business dashboard, lead generation, Claude AI, AI systems" />
+  <meta name="author" content="Hiraya Systems" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hirayasystems.com/" />
+
+  <!-- ── Open Graph (Facebook, LinkedIn) ── -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hirayasystems.com/" />
+  <meta property="og:title" content="Hiraya Systems — AI Automation for Growing Businesses" />
+  <meta property="og:description" content="We build agentic AI systems — chatbots, workflow automation, CRM, and dashboards — for businesses that need to operate at scale. Powered by Claude AI." />
+  <meta property="og:image" content="https://hirayasystems.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Hiraya Systems" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- ── Twitter Card ── -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@hirayasystems" />
+  <meta name="twitter:title" content="Hiraya Systems — AI Automation for Growing Businesses" />
+  <meta name="twitter:description" content="We build agentic AI systems — chatbots, workflow automation, CRM, and dashboards — for businesses that need to operate at scale." />
+  <meta name="twitter:image" content="https://hirayasystems.com/assets/og-image.png" />
+
+  <!-- ── Favicon ── -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-new.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/logo-new.png" />
+  <meta name="theme-color" content="#04081a" />
+
+  <!-- ── Performance: preconnect + preload ── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cal.com" />
+
+  <!-- ── Fonts ── -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <!-- ── Stylesheet ── -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ── Structured Data (JSON-LD) ── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Hiraya Systems",
+    "url": "https://hirayasystems.com",
+    "logo": "https://hirayasystems.com/assets/logo-new.png",
+    "description": "Hiraya Systems builds agentic AI systems — chatbots, workflow automation, CRM, and business dashboards for growing businesses.",
+    "email": "hello@hirayasystems.com",
+    "areaServed": "Worldwide",
+    "serviceType": [
+      "AI Chatbot Development",
+      "Workflow Automation",
+      "Sales Funnel Design",
+      "Website Design",
+      "Business Dashboard Development",
+      "CRM Setup and Integration",
+      "Lead Generation Systems"
+    ],
+    "foundingDate": "2024",
+    "sameAs": []
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ── PRELOADER ── -->
-  <div id="preloader">
-    <div class="pl-inner">
-      <img src="assets/logo.png" alt="Hiraya" class="pl-logo" />
-      <div class="pl-bar"><div class="pl-fill"></div></div>
-      <span class="pl-label mono">Loading</span>
+  <!-- ═══════════════════════════════════
+       INTRO PRELOADER
+  ═══════════════════════════════════ -->
+  <div id="intro">
+    <video id="intro-video" playsinline>
+      <source src="assets/intro.mp4" type="video/mp4" />
+    </video>
+    <div id="intro-enter">
+      <img src="assets/logo-new.png" alt="Hiraya" class="intro-logo" />
+      <button id="intro-btn">Enter</button>
+    </div>
+    <div id="intro-loader" style="display:none">
+      <div id="intro-loader-bar"></div>
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════
+  <!-- ═══════════════════════════════════
+       VIDEO BACKGROUNDS (fixed layers)
+  ═══════════════════════════════════ -->
+  <video id="video-hero" class="section-video" autoplay muted playsinline>
+    <source src="assets/hero-bg.mp4" type="video/mp4" />
+  </video>
+  <video id="video-sections-a" class="section-video" autoplay muted playsinline>
+    <source src="assets/section-bg-a.mp4" type="video/mp4" />
+  </video>
+  <video id="video-sections-b" class="section-video" autoplay muted playsinline>
+    <source src="assets/section-bg-b.mp4" type="video/mp4" />
+  </video>
+
+  <!-- ═══════════════════════════════════
+       PARTICLE CANVAS (overlay layer)
+  ═══════════════════════════════════ -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════
        NAVIGATION
-  ═══════════════════════════════════════ -->
-  <nav id="navbar">
+  ═══════════════════════════════════ -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav id="navbar" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo">
-        <img src="assets/logo.png" alt="Hiraya Systems" />
+      <a href="#hero" class="nav-logo" aria-label="Hiraya Systems home">
+        <img src="assets/logo-new.png" alt="Hiraya Systems" />
       </a>
-      <div class="nav-center">
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <a href="#contact" class="nav-cta">Get Started</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="nav-cta">Book a Call</a>
       <button class="nav-toggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- ═══════════════════════════════════════
-       HERO
-  ═══════════════════════════════════════ -->
-  <section id="hero">
-    <div class="hero-noise"></div>
-    <!-- Animated background orbs -->
-    <div class="hero-orb hero-orb--1"></div>
-    <div class="hero-orb hero-orb--2"></div>
-    <div class="hero-orb hero-orb--3"></div>
+  <main id="main-content">
 
-    <!-- Large decorative background word -->
-    <div class="hero-bg-word" aria-hidden="true">HIRAYA</div>
+  <!-- ═══════════════════════════════════
+       CHAPTER 1 — HERO (The Problem)
+  ═══════════════════════════════════ -->
+  <section id="hero" data-chapter="0" aria-label="Hero">
+    <div class="hero-inner container">
 
-    <div class="hero-inner">
-
-      <!-- Top meta line -->
-      <div class="hero-meta hero-anim">
-        <span class="hero-tag">AI Systems Agency</span>
-        <span class="hero-divider">—</span>
-        <span class="hero-tag mono">Est. 2024</span>
+      <div class="hero-tag hero-anim">
+        <span class="mono">AI Systems Agency</span>
+        <span class="hero-sep">—</span>
+        <span class="mono">Est. 2024</span>
       </div>
 
-      <!-- Main headline -->
       <h1 class="hero-headline">
-        <span class="h-line hero-anim">Empowering</span>
-        <span class="h-line hero-anim indent">Business <em>Through</em></span>
-        <span class="h-line hero-anim">Intelligent</span>
-        <span class="h-line hero-anim">Automation.</span>
+        <span class="h-line hero-anim">Your business</span>
+        <span class="h-line hero-anim h-indent">is running <em>on chaos.</em></span>
+        <span class="h-line hero-anim h-accent">We fix that.</span>
       </h1>
 
-      <!-- Bottom row -->
-      <div class="hero-bottom">
-        <p class="hero-sub hero-anim">
-          We bridge the gap between complex operational challenges
-          and streamlined, scalable solutions. Named after the
-          ancient word for <em>"the fruit of one's hopes and dreams,"</em>
-          we turn vision into reality.
+      <div class="hero-manifesto hero-anim">
+        <p class="manifesto-line">Your competitors are already using AI. The question is whether you want to be <em>ahead of it</em> — or catching up.</p>
+      </div>
+
+      <div class="hero-bottom hero-anim">
+        <p class="hero-sub">
+          Missed leads, manual work, disconnected tools.
+          We build agentic AI systems that don't just respond to commands —
+          they reason, take actions, and work autonomously across your
+          entire operation.
         </p>
-        <div class="hero-actions hero-anim">
-          <a href="#services" class="btn-primary">Explore Services</a>
-          <a href="#contact" class="btn-ghost">Book a Call</a>
+        <div class="hero-actions">
+          <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="btn-primary">Book a call →</a>
+          <a href="#services" class="btn-ghost">See how we work</a>
         </div>
       </div>
 
     </div>
 
-    <!-- Scroll indicator -->
-    <div class="hero-scroll">
-      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+    <div class="hero-scroll-hint hero-anim">
+      <div class="hsh-line"></div>
       <span class="mono">Scroll</span>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════
-       MARQUEE STRIP
-  ═══════════════════════════════════════ -->
-  <div class="marquee-strip" aria-hidden="true">
-    <div class="marquee-track">
-      <span>AI Assistants</span><span class="dot">✦</span>
-      <span>Custom Automations</span><span class="dot">✦</span>
-      <span>Lead Generation</span><span class="dot">✦</span>
-      <span>CRM Systems</span><span class="dot">✦</span>
-      <span>Website Design</span><span class="dot">✦</span>
-      <span>Sales Funnels</span><span class="dot">✦</span>
-      <span>Data Dashboards</span><span class="dot">✦</span>
-      <span>AI Assistants</span><span class="dot">✦</span>
-      <span>Custom Automations</span><span class="dot">✦</span>
-      <span>Lead Generation</span><span class="dot">✦</span>
-      <span>CRM Systems</span><span class="dot">✦</span>
-      <span>Website Design</span><span class="dot">✦</span>
-      <span>Sales Funnels</span><span class="dot">✦</span>
-      <span>Data Dashboards</span><span class="dot">✦</span>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════
-       PROCESS
-  ═══════════════════════════════════════ -->
-  <section id="process">
-    <div class="container">
-      <div class="process-header">
-        <p class="eyebrow reveal">How We Work</p>
-        <h2 class="section-title reveal">Four steps to your<br/><em>intelligent ecosystem.</em></h2>
-      </div>
-
-      <div class="process-steps">
-
-        <div class="process-step reveal">
-          <div class="ps-left">
-            <span class="ps-num">01</span>
-            <div class="ps-line"></div>
-          </div>
-          <div class="ps-body">
-            <h3>Discovery</h3>
-            <p>We audit your current operations and map your entire workflow. We identify the highest-leverage points where automation will create the biggest impact — before writing a single line of code.</p>
-            <ul class="ps-tags">
-              <li>Operations Audit</li>
-              <li>Workflow Mapping</li>
-              <li>Opportunity Analysis</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="process-step reveal">
-          <div class="ps-left">
-            <span class="ps-num">02</span>
-            <div class="ps-line"></div>
-          </div>
-          <div class="ps-body">
-            <h3>Architecture</h3>
-            <p>We design your technical ecosystem — every tool, workflow, integration, and data flow. You see exactly what we're building and why before we build it.</p>
-            <ul class="ps-tags">
-              <li>System Design</li>
-              <li>Tool Selection</li>
-              <li>Integration Mapping</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="process-step reveal">
-          <div class="ps-left">
-            <span class="ps-num">03</span>
-            <div class="ps-line"></div>
-          </div>
-          <div class="ps-body">
-            <h3>Build</h3>
-            <p>We execute with precision. Each system component is built, tested, and verified before moving to the next — no rushed deployments, no broken handoffs.</p>
-            <ul class="ps-tags">
-              <li>Development</li>
-              <li>QA Testing</li>
-              <li>Iterative Delivery</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="process-step reveal">
-          <div class="ps-left">
-            <span class="ps-num">04</span>
-            <div class="ps-line ps-line--last"></div>
-          </div>
-          <div class="ps-body">
-            <h3>Launch &amp; Scale</h3>
-            <p>We deploy, monitor, and continuously optimize. Your ecosystem is built to compound — every month it runs, it gets smarter and your ROI grows.</p>
-            <ul class="ps-tags">
-              <li>Deployment</li>
-              <li>Monitoring</li>
-              <li>Continuous Optimization</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════
-       ABOUT
-  ═══════════════════════════════════════ -->
-  <section id="about">
+  <!-- ═══════════════════════════════════
+       CHAPTER 2 — SERVICES (The Solution)
+  ═══════════════════════════════════ -->
+  <section id="services" data-chapter="1" aria-label="Services">
     <div class="container">
 
-      <div class="about-top">
-        <p class="eyebrow reveal">Who We Are</p>
-        <div class="about-headline-wrap">
-          <h2 class="about-headline reveal">
-            We architect intelligent ecosystems that <em>work while you sleep.</em>
-          </h2>
-        </div>
+      <div class="chapter-label">
+        <span class="chapter-num mono">02</span>
+        <p class="eyebrow reveal">What we build</p>
       </div>
 
-      <div class="about-body-grid">
-        <div class="about-body-left reveal">
-          <p>
-            At Hiraya Systems, we don't just implement tools — we build entire technical
-            ecosystems that work together seamlessly. Named after the ancient Filipino word
-            for <strong>"the fruit of one's hopes and dreams,"</strong> we help businesses
-            across diverse industries turn vision into reality.
-          </p>
-          <p>
-            Our approach is different: we study your operation first, identify the highest-leverage
-            points for automation, then build systems that compound over time.
-          </p>
-        </div>
+      <h2 class="section-title reveal">Seven systems.<br/><em>One integrated operation.</em></h2>
 
-        <div class="about-stats-grid reveal">
-          <div class="stat-box">
-            <span class="stat-n">7</span>
-            <span class="stat-l">Core Pillars</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-n">24/7</span>
-            <span class="stat-l">AI Operations</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-n">∞</span>
-            <span class="stat-l">Scalability</span>
-          </div>
-          <div class="stat-box stat-box--accent">
-            <span class="stat-tagline">"Hiraya — the fruit of one's<br/>hopes and dreams."</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════
-       SERVICES
-  ═══════════════════════════════════════ -->
-  <section id="services">
-    <div class="container">
-
-      <div class="services-header">
-        <p class="eyebrow reveal">What We Do</p>
-        <div class="services-header-row">
-          <h2 class="section-title reveal">Our Services</h2>
-          <p class="services-header-note reveal mono">Seven pillars. One unified system.</p>
-        </div>
-      </div>
-
-      <!-- Storytelling service list -->
       <ul class="svc-list">
 
         <li class="svc-item">
           <span class="svc-num mono">01</span>
           <div class="svc-body">
-            <h3 class="svc-title">AI Assistants &amp; Chatbots</h3>
-            <p class="svc-desc">Intelligent, 24/7 AI systems that handle customer inquiries, qualify leads, and run support operations — freeing your team for what actually moves the business.</p>
+            <h3 class="svc-title">Agentic AI Chatbots &amp; Assistants</h3>
+            <p class="svc-desc">Powered by Claude AI, our chatbots go beyond FAQs. They query live business data, capture leads, book appointments, triage inboxes, and send proactive alerts — all autonomously. Sales, HR, inventory, CRM: answered in seconds via natural language.</p>
           </div>
-          <span class="svc-tag mono">Always On</span>
+          <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="svc-cta">Get this →</a>
+          <div class="svc-progress"></div>
         </li>
 
         <li class="svc-item">
           <span class="svc-num mono">02</span>
           <div class="svc-body">
-            <h3 class="svc-title">Custom Automations</h3>
-            <p class="svc-desc">Eliminate repetitive tasks by connecting your tools into unified workflows. Your team focuses on strategy — not busywork.</p>
+            <h3 class="svc-title">Workflow Automation</h3>
+            <p class="svc-desc">We map the manual work in your operation and replace it with automated flows. Typical scope: CRM updates, onboarding sequences, reporting, client communication.</p>
           </div>
-          <span class="svc-tag mono">Zero Friction</span>
+          <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="svc-cta">Get this →</a>
+          <div class="svc-progress"></div>
         </li>
 
         <li class="svc-item">
           <span class="svc-num mono">03</span>
           <div class="svc-body">
-            <h3 class="svc-title">High-Converting Funnels</h3>
-            <p class="svc-desc">Strategic funnels engineered to guide prospects from curiosity to conversion. Every touchpoint intentional, every step optimised.</p>
+            <h3 class="svc-title">Sales Funnels</h3>
+            <p class="svc-desc">Landing pages and email sequences built to convert. Includes copywriting, design, and integration with your CRM and email tools.</p>
           </div>
-          <span class="svc-tag mono">More Revenue</span>
+          <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="svc-cta">Get this →</a>
+          <div class="svc-progress"></div>
         </li>
 
         <li class="svc-item">
           <span class="svc-num mono">04</span>
           <div class="svc-body">
-            <h3 class="svc-title">Professional Website Design</h3>
-            <p class="svc-desc">Responsive, modern websites built around your brand identity. Your digital presence — as functional as it is striking.</p>
+            <h3 class="svc-title">Website Design</h3>
+            <p class="svc-desc">Clean, fast websites built in plain HTML/CSS or WordPress, depending on what your team needs to maintain. No unnecessary complexity.</p>
           </div>
-          <span class="svc-tag mono">Brand-First</span>
+          <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="svc-cta">Get this →</a>
+          <div class="svc-progress"></div>
         </li>
 
         <li class="svc-item">
           <span class="svc-num mono">05</span>
           <div class="svc-body">
-            <h3 class="svc-title">Dynamic Dashboards</h3>
-            <p class="svc-desc">Real-time visual interfaces that give you a 360° view of your business health — at a glance, any time.</p>
+            <h3 class="svc-title">Business Dashboards</h3>
+            <p class="svc-desc">We pull your data from CRM, ad platforms, and spreadsheets into a single live dashboard. Retool, Looker Studio, or custom-built.</p>
           </div>
-          <span class="svc-tag mono">Live Data</span>
+          <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="svc-cta">Get this →</a>
+          <div class="svc-progress"></div>
         </li>
 
         <li class="svc-item">
           <span class="svc-num mono">06</span>
           <div class="svc-body">
-            <h3 class="svc-title">Integrated CRM Systems</h3>
-            <p class="svc-desc">A robust CRM architecture built around your exact sales cycle. No lead falls through the cracks, ever.</p>
+            <h3 class="svc-title">CRM Setup &amp; Integration</h3>
+            <p class="svc-desc">We configure, migrate, and automate your CRM. GoHighLevel, HubSpot, or Notion-based depending on your team size and budget.</p>
           </div>
-          <span class="svc-tag mono">Full Pipeline</span>
+          <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="svc-cta">Get this →</a>
+          <div class="svc-progress"></div>
         </li>
 
         <li class="svc-item">
           <span class="svc-num mono">07</span>
           <div class="svc-body">
-            <h3 class="svc-title">Strategic Lead Generation</h3>
-            <p class="svc-desc">Fuel your sales pipeline with consistent, high-quality prospects. Data-driven targeting engineered for maximum ROI.</p>
+            <h3 class="svc-title">Lead Generation Systems</h3>
+            <p class="svc-desc">Outreach sequences, scraping, enrichment, and qualification workflows. We build the system; you close the deals.</p>
           </div>
-          <span class="svc-tag mono">Scalable Growth</span>
+          <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="svc-cta">Get this →</a>
+          <div class="svc-progress"></div>
         </li>
 
       </ul>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════
-       CTA BAND
-  ═══════════════════════════════════════ -->
-  <section id="cta-band">
+  <!-- ═══════════════════════════════════
+       CHAPTER 3 — PROCESS (The Method)
+  ═══════════════════════════════════ -->
+  <section id="process" data-chapter="2" aria-label="Process">
     <div class="container">
-      <div class="cta-inner reveal">
-        <div class="cta-text">
-          <span class="mono cta-label">Next Step</span>
-          <h2>Ready to build your intelligent ecosystem?</h2>
+
+      <div class="chapter-label">
+        <span class="chapter-num mono">03</span>
+        <p class="eyebrow reveal">How we work</p>
+      </div>
+
+      <h2 class="section-title reveal">Four steps.<br/><em>One outcome.</em></h2>
+
+      <div class="process-steps">
+
+        <div class="process-step reveal">
+          <div class="ps-left">
+            <span class="ps-num mono">01</span>
+            <div class="ps-line"></div>
+          </div>
+          <div class="ps-body">
+            <h3>Discovery</h3>
+            <p>We audit your current operations and map your entire workflow. We identify the highest-leverage points where automation creates the biggest impact — and come out with a clear picture of where your time and money are going.</p>
+          </div>
         </div>
-        <a href="#contact" class="btn-primary btn-lg">Start the Conversation →</a>
+
+        <div class="process-step reveal">
+          <div class="ps-left">
+            <span class="ps-num mono">02</span>
+            <div class="ps-line"></div>
+          </div>
+          <div class="ps-body">
+            <h3>Architecture</h3>
+            <p>We design your technical ecosystem — every tool, workflow, integration, and data flow. You see exactly what we're building and why before we touch a single line of code.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal">
+          <div class="ps-left">
+            <span class="ps-num mono">03</span>
+            <div class="ps-line"></div>
+          </div>
+          <div class="ps-body">
+            <h3>Build</h3>
+            <p>We execute with precision. Each component is built, tested, and verified before moving forward — no rushed deployments, no broken handoffs.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal">
+          <div class="ps-left">
+            <span class="ps-num mono">04</span>
+            <div class="ps-line ps-line--last"></div>
+          </div>
+          <div class="ps-body">
+            <h3>Launch &amp; Scale</h3>
+            <p>We deploy, monitor, and continuously optimize. Your systems are built to compound — the longer they run, the more efficient your operation becomes.</p>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════
-       CONTACT
-  ═══════════════════════════════════════ -->
-  <section id="contact">
+  <!-- ═══════════════════════════════════
+       CHAPTER 4 — ABOUT (Who We Are)
+  ═══════════════════════════════════ -->
+  <section id="about" data-chapter="3" aria-label="About">
     <div class="container">
 
-      <div class="contact-header">
+      <div class="chapter-label">
+        <span class="chapter-num mono">04</span>
+        <p class="eyebrow reveal">Who we are</p>
+      </div>
+
+      <h2 class="section-title about-headline reveal">
+        We're a small team<br/>that builds <em>big systems.</em>
+      </h2>
+
+      <div class="about-body">
+        <p class="reveal">
+          Hiraya Systems is a technical AI agency founded in 2024. We're a small team —
+          which means when you work with us, you work directly with the people building
+          your systems, not an account manager routing requests.
+        </p>
+        <p class="reveal">
+          We build with <em>agentic AI</em> — systems that reason, take independent actions,
+          and operate continuously across your business. Built on Claude AI by Anthropic,
+          our tools don't just answer questions. They manage pipelines, monitor operations,
+          and surface insights without being asked.
+        </p>
+        <p class="reveal">
+          We named the studio after <em>hiraya</em> — an ancient word for the fruit of
+          one's hopes and aspirations. That's exactly what automation is:
+          infrastructure that makes your real goals achievable.
+        </p>
+      </div>
+
+      <div class="about-cta reveal">
+        <a href="#contact" class="btn-primary">Start a conversation</a>
+        <span class="about-location mono">Remote · Worldwide</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       CHAPTER 5 — CONTACT (Start Here)
+  ═══════════════════════════════════ -->
+  <section id="contact" data-chapter="4" aria-label="Contact">
+    <div class="container">
+
+      <div class="chapter-label">
+        <span class="chapter-num mono">05</span>
         <p class="eyebrow reveal">Contact</p>
-        <h2 class="section-title reveal">Let's build something<br/><em>remarkable.</em></h2>
       </div>
 
-      <div class="contact-grid">
+      <h2 class="contact-heading reveal">Work with us.</h2>
 
-        <div class="contact-info reveal">
-          <div class="ci-item">
-            <span class="ci-label mono">Email</span>
-            <a href="mailto:hello@hirayasystems.com" class="ci-value">hello@hirayasystems.com</a>
-          </div>
-          <div class="ci-item">
-            <span class="ci-label mono">Schedule</span>
-            <a href="#" class="ci-value accent" target="_blank">Book a 30-min call →</a>
-          </div>
-          <div class="ci-item">
-            <span class="ci-label mono">Location</span>
-            <span class="ci-value">Philippines · Remote Worldwide</span>
-          </div>
+      <div class="contact-cards reveal">
 
-          <div class="contact-note">
-            <p>Not ready for a call? Fill out the form and we'll get back to you within 24 hours.</p>
+        <a href="mailto:hello@hirayasystems.com" class="contact-card">
+          <div class="contact-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M2 7l10 7 10-7"/>
+            </svg>
           </div>
-        </div>
+          <div class="contact-card-body">
+            <span class="contact-card-label mono">Email us</span>
+            <span class="contact-card-value">hello@hirayasystems.com</span>
+          </div>
+          <span class="contact-card-arrow">→</span>
+        </a>
 
-        <form class="contact-form reveal" id="contactForm" novalidate>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required />
-            </div>
+        <a href="https://cal.com/john-bernard-tabanao-ajfryr/hiraya-booking" target="_blank" rel="noopener" class="contact-card contact-card--primary">
+          <div class="contact-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
           </div>
-          <div class="form-group">
-            <label for="service">Service</label>
-            <select id="service" name="service">
-              <option value="">What are you looking for?</option>
-              <option>AI Assistants &amp; Chatbots</option>
-              <option>Custom Automations</option>
-              <option>High-Converting Funnels</option>
-              <option>Professional Website Design</option>
-              <option>Dynamic Dashboards</option>
-              <option>Integrated CRM Systems</option>
-              <option>Strategic Lead Generation</option>
-              <option>Multiple Services / Full Ecosystem</option>
-            </select>
+          <div class="contact-card-body">
+            <span class="contact-card-label mono">Book a call</span>
+            <span class="contact-card-value">Free 30-minute working session</span>
           </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell us about your business and what you're hoping to achieve..."></textarea>
-          </div>
-          <button type="submit" class="btn-primary btn-full">
-            <span class="btn-text">Send Message</span>
-            <span class="btn-arrow">→</span>
-          </button>
-          <p class="form-note mono">We respond within 24 hours.</p>
-        </form>
+          <span class="contact-card-arrow">→</span>
+        </a>
 
       </div>
+
+      <p class="contact-location reveal mono">Remote · Worldwide</p>
+
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════
+  </main>
+
+  <!-- ═══════════════════════════════════
        FOOTER
-  ═══════════════════════════════════════ -->
-  <footer id="footer">
-    <div class="footer-marquee" aria-hidden="true">
-      <div class="fm-track">
-        <span>Hiraya Systems</span><span class="dot">✦</span>
-        <span>Hiraya Systems</span><span class="dot">✦</span>
-        <span>Hiraya Systems</span><span class="dot">✦</span>
-        <span>Hiraya Systems</span><span class="dot">✦</span>
-        <span>Hiraya Systems</span><span class="dot">✦</span>
-        <span>Hiraya Systems</span><span class="dot">✦</span>
-        <span>Hiraya Systems</span><span class="dot">✦</span>
-        <span>Hiraya Systems</span><span class="dot">✦</span>
-      </div>
-    </div>
+  ═══════════════════════════════════ -->
+  <footer id="footer" aria-label="Site footer">
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <img src="assets/logo.png" alt="Hiraya Systems" class="footer-logo" />
-          <p>Empowering Business Through<br/>Intelligent Automation.</p>
+          <img src="assets/logo-new.png" alt="Hiraya Systems" class="footer-logo" />
+          <p class="footer-tagline mono"><em>Hiraya — the fruit of one's hopes and dreams.</em></p>
         </div>
-        <div class="footer-right">
-          <nav class="footer-nav">
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <p class="footer-tagline mono">Hiraya — <em>the fruit of one's hopes and dreams.</em></p>
-        </div>
+        <nav class="footer-nav">
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
       <div class="footer-bottom">
-        <p class="mono">&copy; 2025 Hiraya Systems. All rights reserved.</p>
+        <p class="mono">&copy; 2026 Hiraya Systems. All rights reserved.</p>
         <p class="mono footer-built">Built with intent.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Lenis smooth scroll -->
+  <!-- ═══════════════════════════════════
+       RAYA — AI Mascot (Phase 1 placeholder)
+       Phase 2: Replace with Spline 3D embed
+       Phase 3: Connect to Claude API
+  ═══════════════════════════════════ -->
+  <div id="raya" class="raya-collapsed" aria-live="polite">
+    <div class="raya-bubble" id="rayaBubble" role="dialog" aria-label="Raya assistant">
+
+      <!-- GUIDE MODE: simple tip (chapters 0–3) -->
+      <div id="rayaGuide">
+        <p id="rayaText">Hi — I'm Raya, Hiraya's AI guide. Most visitors explore the services section first. Scroll down to see what we build.</p>
+        <button class="raya-close" id="rayaClose" aria-label="Close">×</button>
+      </div>
+
+      <!-- CHAT MODE: full chat panel (chapter 4) — hidden until last section -->
+      <div id="rayaChatUI" style="display:none">
+        <div class="raya-header">
+          <span class="raya-name">Raya <span class="raya-online"></span></span>
+          <span class="raya-subtitle mono">Hiraya AI Guide</span>
+          <button class="raya-close-chat" id="rayaCloseChat" aria-label="Close">×</button>
+        </div>
+        <div class="raya-messages" id="rayaMessages"></div>
+        <div class="raya-typing" id="rayaTyping" style="display:none">
+          <span></span><span></span><span></span>
+        </div>
+        <form class="raya-input-row" id="rayaForm" autocomplete="off">
+          <input type="text" id="rayaInput" class="raya-input" placeholder="Ask me anything…" maxlength="300" autocomplete="off" />
+          <button type="submit" class="raya-send" aria-label="Send">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 8L14 2L10 8L14 14L2 8Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+    </div>
+    <button class="raya-btn" id="rayaToggle" aria-label="Chat with Raya, Hiraya's AI guide">
+      <div class="raya-antenna"></div>
+      <div class="raya-head">
+        <div class="raya-eyes">
+          <span class="raya-eye"></span>
+          <span class="raya-eye"></span>
+        </div>
+      </div>
+      <div class="raya-torso"></div>
+      <div class="raya-glow"></div>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       CDN LIBRARIES
+  ═══════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-  <!-- GSAP + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script>
+    /* ── Intro preloader ── */
+    (function () {
+      const intro    = document.getElementById('intro');
+      const vid      = document.getElementById('intro-video');
+      const enterEl  = document.getElementById('intro-enter');
+      const btn      = document.getElementById('intro-btn');
+      if (!intro || !vid || !btn) return;
+
+      document.body.style.overflow = 'hidden';
+
+      function dismiss() {
+        intro.classList.add('intro-out');
+        document.body.style.overflow = '';
+        setTimeout(() => intro.remove(), 1800);
+        /* Fade in main content (CSS transition only active on mobile) */
+        const main = document.getElementById('main-content');
+        if (main) setTimeout(() => main.classList.add('page-visible'), 300);
+      }
+
+      const loader    = document.getElementById('intro-loader');
+      const loaderBar = document.getElementById('intro-loader-bar');
+
+      btn.addEventListener('click', () => {
+        /* Hide Enter screen, show loader */
+        enterEl.style.transition = 'opacity 0.3s ease';
+        enterEl.style.opacity    = '0';
+        setTimeout(() => { enterEl.style.display = 'none'; }, 300);
+        loader.style.display = 'flex';
+
+        /* Animate bar to 100% over 1.5s (CSS transition), then play */
+        vid.load();
+        requestAnimationFrame(() => {
+          loaderBar.style.width = '100%';
+        });
+
+        function startVideo() {
+          loader.style.opacity = '0';
+          loader.style.transition = 'opacity 0.4s ease';
+          setTimeout(() => { loader.style.display = 'none'; }, 400);
+
+          if (vid.duration && vid.duration > 0) {
+            vid.playbackRate = vid.duration / 3;
+          }
+          const playPromise = vid.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => dismiss());
+          }
+          vid.addEventListener('ended', dismiss, { once: true });
+          setTimeout(dismiss, 3500); /* fallback */
+        }
+
+        /* Play after bar animation completes (1.5s) */
+        setTimeout(startVideo, 1600);
+      });
+    }());
+  </script>
+  <script src="particles.js"></script>
+  <script src="robot.js"></script>
   <script src="script.js"></script>
+
 </body>
 </html>

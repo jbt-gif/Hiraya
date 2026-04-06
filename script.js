@@ -1,79 +1,120 @@
 /* ═══════════════════════════════════════════════════
-   HIRAYA SYSTEMS — Animations & Interactions
-   GSAP 3 + ScrollTrigger + ScrollToPlugin
+   HIRAYA SYSTEMS — Main Script
+   Lenis smooth scroll + GSAP ScrollTrigger + interactions
 ═══════════════════════════════════════════════════ */
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 /* ══════════════════════════════════════════
-   PRELOADER
-══════════════════════════════════════════ */
-const preloader = document.getElementById('preloader');
-const plFill    = document.querySelector('.pl-fill');
-const plLabel   = document.querySelector('.pl-label');
-
-let progress = 0;
-const tick = setInterval(() => {
-  progress += Math.random() * 18;
-  if (progress >= 100) {
-    progress = 100;
-    clearInterval(tick);
-    plLabel.textContent = 'Ready';
-    setTimeout(dismissPreloader, 300);
-  }
-  plFill.style.width = progress + '%';
-}, 80);
-
-function dismissPreloader() {
-  gsap.to(preloader, {
-    yPercent: -100,
-    duration: 0.9,
-    ease: 'power4.inOut',
-    onComplete: () => { preloader.remove(); }
-  });
-}
-
-/* ══════════════════════════════════════════
    LENIS SMOOTH SCROLL
 ══════════════════════════════════════════ */
 const lenis = new Lenis({
-  duration: 1.2,
-  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smooth: true,
+  duration:        1.9,
+  easing:          t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smooth:          true,
+  mouseMultiplier: 0.72,
+  touchMultiplier: 1.4,
+  infinite:        false,
 });
 
 lenis.on('scroll', ScrollTrigger.update);
-
 gsap.ticker.add(time => lenis.raf(time * 1000));
 gsap.ticker.lagSmoothing(0);
 
-
 /* ══════════════════════════════════════════
-   DIRECTIONAL HOVER — primary buttons
+   PARTICLE SCROLL PROGRESS
+   Writes window.particleProgress (0–1) so
+   particles.js can drive the morph state.
 ══════════════════════════════════════════ */
-document.querySelectorAll('.btn-primary').forEach(btn => {
-  // inject fill element
-  const fill = document.createElement('span');
-  fill.className = 'btn-fill';
-  btn.appendChild(fill);
+window.particleProgress = 0;
 
-  btn.addEventListener('mousemove', e => {
-    const r = btn.getBoundingClientRect();
-    fill.style.setProperty('--fx', (e.clientX - r.left) + 'px');
-    fill.style.setProperty('--fy', (e.clientY - r.top)  + 'px');
-  });
+ScrollTrigger.create({
+  trigger: 'body',
+  start: 'top top',
+  end: 'bottom bottom',
+  onUpdate: self => {
+    window.particleProgress = self.progress;
+  },
 });
 
+/* ══════════════════════════════════════════
+   VIDEO BACKGROUND SWITCHING
+   hero-bg → section-bg-a (services/process)
+   → section-bg-b (about/contact)
+══════════════════════════════════════════ */
+const vidHero     = document.getElementById('video-hero');
+const vidA        = document.getElementById('video-sections-a');
+const vidB        = document.getElementById('video-sections-b');
+const allVids     = [vidHero, vidA, vidB];
+
+/* Slow down 3rd video so it feels smooth */
+/* playbackRate left at default 1.0 — natural speed */
+
+/* ── Seamless loop crossfade ──
+   When each video is within 1.5s of ending,
+   fade it out then restart from 0 — hides the
+   loop seam without a hard jump.              */
+function setupSeamlessLoop(vid) {
+  if (!vid) return;
+  let looping = false;
+  vid.addEventListener('timeupdate', () => {
+    if (!vid.duration) return;
+    const remaining = vid.duration - vid.currentTime;
+    if (remaining < 2.5 && !looping) {
+      looping = true;
+      vid.style.transition = 'opacity 1.8s ease';
+      vid.style.opacity    = '0';
+      setTimeout(() => {
+        vid.currentTime = 0;
+        vid.play();
+        vid.style.opacity = '';   /* restore — CSS .active handles this */
+        looping = false;
+      }, 1800);
+    }
+  });
+}
+
+setupSeamlessLoop(vidHero);
+setupSeamlessLoop(vidA);
+setupSeamlessLoop(vidB);
+
+function setActiveVideo(vid) {
+  allVids.forEach(v => {
+    if (!v) return;
+    v.classList.remove('active');
+    v.style.transition = 'opacity 1.8s ease';
+    v.style.opacity = '';
+  });
+  if (vid) vid.classList.add('active');
+}
+
+/* Show hero video immediately */
+setActiveVideo(vidHero);
+
+ScrollTrigger.create({
+  trigger: '#services',
+  start: 'top 60%',
+  onEnter:      () => setActiveVideo(vidA),
+  onLeaveBack:  () => setActiveVideo(vidHero),
+});
+
+ScrollTrigger.create({
+  trigger: '#about',
+  start: 'top 60%',
+  onEnter:      () => setActiveVideo(vidB),
+  onLeaveBack:  () => setActiveVideo(vidA),
+});
 
 /* ══════════════════════════════════════════
-   NAVBAR + ACTIVE SECTION
+   NAVBAR
 ══════════════════════════════════════════ */
 const navbar = document.getElementById('navbar');
+
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
-// Mobile toggle
+/* Mobile toggle */
 document.querySelector('.nav-toggle')?.addEventListener('click', () => {
   navbar.classList.toggle('nav-open');
 });
@@ -81,9 +122,9 @@ document.querySelectorAll('.nav-links a, .nav-cta').forEach(a => {
   a.addEventListener('click', () => navbar.classList.remove('nav-open'));
 });
 
-// Active nav link on scroll
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
+/* Active nav link — highlight based on scroll position */
+const sectionEls  = document.querySelectorAll('section[id]');
+const navLinkEls  = document.querySelectorAll('.nav-links a');
 
 ScrollTrigger.create({
   trigger: 'body',
@@ -91,134 +132,105 @@ ScrollTrigger.create({
   end: 'bottom bottom',
   onUpdate: () => {
     let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 160) current = s.id;
+    sectionEls.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 180) current = s.id;
     });
-    navLinks.forEach(a => {
+    navLinkEls.forEach(a => {
       a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
     });
-  }
+  },
 });
 
 /* ══════════════════════════════════════════
-   HERO: entrance animation
+   HERO ENTRANCE ANIMATION
 ══════════════════════════════════════════ */
-const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+/* Set initial state for hero animated elements */
+gsap.set('.hero-anim', { opacity: 0, y: 36 });
+
+const heroTl = gsap.timeline({
+  defaults: { ease: 'power4.out' },
+  delay: 0.1,
+});
 
 heroTl
-  .to('.hero-meta',    { opacity: 1, y: 0, duration: 0.7, delay: 0.2 })
-  .to('.h-line',       { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, '-=0.3')
-  .to('.hero-bottom',  { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
-  .to('.hero-scroll',  { opacity: 1, duration: 0.6 }, '-=0.3');
-
-/* Parallax on the decorative bg word */
-gsap.to('.hero-bg-word', {
-  yPercent: 15,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: '#hero',
-    start: 'top top',
-    end: 'bottom top',
-    scrub: 1.5,
-  }
-});
+  .to('.hero-tag.hero-anim',          { opacity: 1, y: 0, duration: 0.7 })
+  .to('.h-line.hero-anim',            { opacity: 1, y: 0, duration: 1.1, stagger: 0.13 }, '-=0.35')
+  .to('.hero-manifesto.hero-anim',    { opacity: 1, y: 0, duration: 0.85 }, '-=0.3')
+  .to('.hero-bottom.hero-anim',       { opacity: 1, y: 0, duration: 0.85 }, '-=0.55')
+  .to('.hero-scroll-hint.hero-anim',  { opacity: 1, y: 0, duration: 0.5 }, '-=0.4');
 
 /* ══════════════════════════════════════════
-   SCROLL REVEAL — generic .reveal elements
+   GENERIC SCROLL REVEAL — .reveal elements
 ══════════════════════════════════════════ */
 gsap.utils.toArray('.reveal').forEach(el => {
-  gsap.to(el, {
-    opacity: 1, y: 0,
-    duration: 0.9,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: el,
-      start: 'top 87%',
-      toggleActions: 'play none none none',
-    }
-  });
-});
-
-/* ══════════════════════════════════════════
-   SERVICE LIST — staggered reveal
-══════════════════════════════════════════ */
-gsap.utils.toArray('.svc-item').forEach((item, i) => {
-  gsap.fromTo(item,
-    { opacity: 0, y: 20 },
+  gsap.fromTo(el,
+    { opacity: 0, y: 32 },
     {
-      opacity: 1, y: 0,
-      duration: 0.6,
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
       ease: 'power3.out',
-      delay: i * 0.06,
       scrollTrigger: {
-        trigger: item,
-        start: 'top 93%',
+        trigger: el,
+        start: 'top 87%',
         toggleActions: 'play none none none',
-      }
+      },
     }
   );
 });
 
 /* ══════════════════════════════════════════
-   STAT NUMBERS — count-up
+   SERVICE LIST — staggered cascade
 ══════════════════════════════════════════ */
-document.querySelectorAll('.stat-n').forEach(el => {
-  const raw = el.textContent.trim();
-  if (isNaN(parseFloat(raw))) return;
-  const target = parseFloat(raw);
-  const obj = { v: 0 };
-
-  ScrollTrigger.create({
-    trigger: el,
-    start: 'top 85%',
-    once: true,
-    onEnter: () => {
-      gsap.to(obj, {
-        v: target, duration: 1.8, ease: 'power2.out',
-        onUpdate: () => { el.textContent = Math.round(obj.v); }
-      });
+gsap.utils.toArray('.svc-item').forEach((item, i) => {
+  gsap.fromTo(item,
+    { opacity: 0, y: 24 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.65,
+      ease: 'power3.out',
+      delay: i * 0.065,
+      scrollTrigger: {
+        trigger: item,
+        start: 'top 93%',
+        toggleActions: 'play none none none',
+      },
     }
-  });
+  );
+});
+
+/* Service item — progress line hover (GSAP controls scaleX) */
+gsap.utils.toArray('.svc-item').forEach(item => {
+  const bar = item.querySelector('.svc-progress');
+  if (!bar) return;
+  item.addEventListener('mouseenter', () =>
+    gsap.to(bar, { scaleX: 1, duration: 0.4, ease: 'power2.out' })
+  );
+  item.addEventListener('mouseleave', () =>
+    gsap.to(bar, { scaleX: 0, duration: 0.3, ease: 'power2.in' })
+  );
 });
 
 /* ══════════════════════════════════════════
-   ABOUT SECTION — split headline chars
+   SECTION BORDER DRAW-IN
+   Animates border-top-color when sections
+   enter the viewport.
 ══════════════════════════════════════════ */
-const aboutHeadline = document.querySelector('.about-headline');
-if (aboutHeadline) {
-  // Wrap words in spans for word-level animation
-  const words = aboutHeadline.innerHTML.split(' ');
-  aboutHeadline.innerHTML = words
-    .map(w => `<span class="word-wrap" style="display:inline-block;overflow:hidden;"><span class="word" style="display:inline-block;">${w}</span></span>`)
-    .join(' ');
-
-  ScrollTrigger.create({
-    trigger: aboutHeadline,
-    start: 'top 85%',
-    once: true,
-    onEnter: () => {
-      gsap.fromTo('.word',
-        { y: '110%', opacity: 0 },
-        { y: '0%', opacity: 1, duration: 0.7, stagger: 0.05, ease: 'power3.out' }
-      );
+gsap.utils.toArray('section').forEach(section => {
+  gsap.fromTo(section,
+    { borderTopColor: 'rgba(77,159,255,0)' },
+    {
+      borderTopColor: 'rgba(77,159,255,0.08)',
+      duration: 1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 95%',
+        toggleActions: 'play none none none',
+      },
     }
-  });
-}
-
-
-/* ══════════════════════════════════════════
-   CTA BAND — horizontal shimmer on headline
-══════════════════════════════════════════ */
-ScrollTrigger.create({
-  trigger: '#cta-band',
-  start: 'top 80%',
-  once: true,
-  onEnter: () => {
-    gsap.fromTo('#cta-band h2',
-      { backgroundSize: '0% 2px' },
-      { backgroundSize: '100% 2px', duration: 1.2, ease: 'power2.inOut' }
-    );
-  }
+  );
 });
 
 /* ══════════════════════════════════════════
@@ -229,49 +241,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     const target = document.querySelector(a.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    gsap.to(window, {
-      scrollTo: { y: target, offsetY: 72 },
-      duration: 1.1,
-      ease: 'power3.inOut'
+    lenis.scrollTo(target, {
+      offset:   -72,
+      duration: 1.4,
+      easing:   t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
+    navbar.classList.remove('nav-open');
   });
-});
-
-/* ══════════════════════════════════════════
-   CONTACT FORM — feedback
-══════════════════════════════════════════ */
-const form = document.getElementById('contactForm');
-form?.addEventListener('submit', e => {
-  e.preventDefault();
-  const btn = form.querySelector('button[type="submit"]');
-  const text = btn.querySelector('.btn-text');
-  gsap.to(btn, { scale: 0.97, duration: 0.1, yoyo: true, repeat: 1 });
-  text.textContent = 'Message Sent ✓';
-  btn.style.background = '#22c55e';
-  btn.disabled = true;
-  setTimeout(() => {
-    text.textContent = 'Send Message';
-    btn.style.background = '';
-    btn.disabled = false;
-    form.reset();
-  }, 3500);
-});
-
-/* ══════════════════════════════════════════
-   SECTION DIVIDER LINES — draw in on scroll
-══════════════════════════════════════════ */
-gsap.utils.toArray('section').forEach(section => {
-  gsap.fromTo(section,
-    { borderTopColor: 'rgba(255,255,255,0)' },
-    {
-      borderTopColor: 'rgba(255,255,255,0.06)',
-      duration: 0.8,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 95%',
-        toggleActions: 'play none none none',
-      }
-    }
-  );
 });
